@@ -11,6 +11,25 @@ micromamba create -f environment.yaml # create env
 micromamba activate DTW # activate env
 ```
 
+## Data 🎼
+
+The experiments use five Chopin Mazurkas from the Mazurka Project dataset (Op. 17 No. 4 and Op. 63 No. 3 for training; Op. 24 No. 2, Op. 30 No. 2 and Op. 68 No. 3 for testing). The audio consists of commercial recordings and cannot be redistributed.
+
+The precomputed data from the paper's experiments is available, without audio, as a [release](https://github.com/HMC-MIR/ExtremeTimeWarping/releases/tag/data-v1) of this repository ([direct download](https://github.com/HMC-MIR/ExtremeTimeWarping/releases/download/data-v1/ETW_features_release.tar.gz), 690 MB). It contains:
+
+- chroma features for all 299 recordings, both the original versions and the seven time-scaled versions (`median_x0.500` … `median_x2.000`)
+- beat annotations for the original and time-scaled versions
+- the split files in `cfg_files/`
+
+To use it, extract the archive and copy its data folders into the root of this repository (the split files in `cfg_files/` are already here). You can then skip `01_prepare_data.ipynb` and run the experiments directly:
+
+```console
+tar -xzf ETW_features_release.tar.gz
+cp -r ETW_features_release/Chopin_Mazurkas ETW_features_release/median_x* .
+```
+
+The adaptive-hop methods (`--hop`) recompute chroma from the audio, so they cannot be run from the precomputed features. All other methods can. See the README in the release for details on the feature settings, the time scaling, and how to identify each recording.
+
 ## Running experiments 🧪
 
 After constructing the data by running notebook `01_prepare_data.ipynb`. Run experiments by running the following bash command. Batch options include: `train_toy`, `train_small`, `train_medium`, `train_full` and `test_full`. Experiments results will be saved in the directory specified by `output`.
